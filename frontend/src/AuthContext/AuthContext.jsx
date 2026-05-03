@@ -80,12 +80,13 @@ export const AuthProvider = ({ children }) => {
   }, [data, isSuccess, isError]);
 
   
-  const login = () => {
+  const login = (email) => {
     setIsAuthenticated(true);
     setIsServerDown(false);
     try {
       localStorage.setItem('isAuthenticated', 'true');
       localStorage.setItem('authTimestamp', Date.now().toString());
+      if (email) localStorage.setItem('userEmail', email);
     } catch (e) {
       console.warn('localStorage not available:', e);
     }
@@ -96,6 +97,7 @@ export const AuthProvider = ({ children }) => {
     try {
       localStorage.removeItem('isAuthenticated');
       localStorage.removeItem('authTimestamp');
+      localStorage.removeItem('userEmail');
     } catch (e) {
       console.warn('localStorage not available:', e);
     }

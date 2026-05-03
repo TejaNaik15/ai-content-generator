@@ -15,7 +15,8 @@ const BlogPostAIAssistant = () => {
 
   const [credits, setCredits] = useState(() => {
     try {
-      const saved = localStorage.getItem('userCredits');
+      const email = localStorage.getItem('userEmail') || 'guest';
+      const saved = localStorage.getItem(`userCredits_${email}`);
       return saved ? JSON.parse(saved) : { total: 5, used: 0 };
     } catch {
       return { total: 5, used: 0 };
@@ -25,7 +26,8 @@ const BlogPostAIAssistant = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem('userCredits', JSON.stringify(credits));
+      const email = localStorage.getItem('userEmail') || 'guest';
+      localStorage.setItem(`userCredits_${email}`, JSON.stringify(credits));
     } catch (e) {
       console.warn('Could not save credits to localStorage');
     }

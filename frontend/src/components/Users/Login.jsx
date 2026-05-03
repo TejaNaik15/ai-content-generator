@@ -62,7 +62,7 @@ const Login = () => {
 
   useEffect(() => {
     if (mutation.isSuccess) {
-      login();
+      login(formik.values.email);
 
       setTimeout(() => {
         navigate('/dashboard', { replace: true });
